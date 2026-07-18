@@ -1,0 +1,42 @@
+{% extends 'dogs/base.html' %}
+{% load static %}
+
+{% block title %}Все собаки{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">🐕 Все собаки</h2>
+        <p class="text-muted">Здесь собраны все наши питомцы. У каждого свой характер и порода!</p>
+    </div>
+</div>
+
+{% if dogs %}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+    {% for dog in dogs %}
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ dog.name }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ dog.breed.name }}</h6>
+                <p class="card-text">
+                    <strong>Пол:</strong> {{ dog.get_gender_display }}<br>
+                    {% if dog.age %}<strong>Возраст:</strong> {{ dog.age }} мес.<br>{% endif %}
+                    {% if dog.weight %}<strong>Вес:</strong> {{ dog.weight }} кг<br>{% endif %}
+                    {% if dog.owner %}<strong>Владелец:</strong> {{ dog.owner.username }}{% endif %}
+                </p>
+                <a href="{% url 'dogs:dog_detail' dog.pk %}" class="btn btn-primary">Подробнее</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <div class="card-body text-center">
+        <p class="card-text">🐕 Собаки пока не добавлены.</p>
+        <a href="/admin/" class="btn btn-primary">Добавить через админку</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

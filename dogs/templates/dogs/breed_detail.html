@@ -1,0 +1,34 @@
+{% extends 'dogs/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ breed.name }}</h1>
+
+<div class="card">
+    {% if breed.origin %}
+        <p><strong>Страна происхождения:</strong> {{ breed.origin }}</p>
+    {% endif %}
+    {% if breed.description %}
+        <p><strong>Описание:</strong> {{ breed.description }}</p>
+    {% endif %}
+</div>
+
+<h2>Собаки этой породы ({{ dogs.count }})</h2>
+
+{% if dogs %}
+    <div class="grid">
+        {% for dog in dogs %}
+            <div class="card">
+                <h3>{{ dog.name }}</h3>
+                <p><strong>Пол:</strong> {{ dog.get_gender_display }}</p>
+                <a href="{% url 'dogs:dog_detail' dog.pk %}" class="btn">Подробнее</a>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>У этой породы пока нет собак.</p>
+{% endif %}
+
+<a href="{% url 'dogs:breed_list' %}" class="btn">Назад</a>
+{% endblock %}

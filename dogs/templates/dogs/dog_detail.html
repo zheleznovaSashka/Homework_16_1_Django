@@ -1,0 +1,25 @@
+{% extends 'dogs/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ dog.name }}</h1>
+
+<div class="card">
+    {% if dog.photo %}
+        <img src="{{ dog.photo.url }}" alt="{{ dog.name }}" style="max-width: 300px;">
+    {% endif %}
+    <p><strong>Порода:</strong> <a href="{% url 'dogs:breed_detail' dog.breed.pk %}">{{ dog.breed.name }}</a></p>
+    <p><strong>Пол:</strong> {{ dog.get_gender_display }}</p>
+    {% if dog.age %}
+        <p><strong>Возраст:</strong> {{ dog.age }} мес.</p>
+    {% endif %}
+    {% if dog.weight %}
+        <p><strong>Вес:</strong> {{ dog.weight }} кг</p>
+    {% endif %}
+    {% if dog.owner %}
+        <p><strong>Владелец:</strong> {{ dog.owner.username }}</p>
+    {% endif %}
+    <a href="{% url 'dogs:dog_list' %}" class="btn">Назад</a>
+</div>
+{% endblock %}
