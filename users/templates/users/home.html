@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <h1 class="display-4 mb-4">🐕 Добро пожаловать в Dogs App!</h1>
+        <p class="lead">Платформа для любителей собак и их питомцев.</p>
+        <p>Здесь вы можете найти информацию о разных породах, добавить своих питомцев и общаться с другими владельцами.</p>
+
+        {% if user.is_authenticated %}
+            <div class="mt-4">
+                <p>Вы вошли как <strong>{{ user.username }}</strong></p>
+                <a href="{% url 'dogs:dog_list' %}" class="btn btn-primary btn-lg">Перейти к собакам</a>
+                <a href="{% url 'users:profile' %}" class="btn btn-outline-primary btn-lg">Мой профиль</a>
+            </div>
+        {% else %}
+            <div class="mt-4">
+                <a href="{% url 'users:register' %}" class="btn btn-success btn-lg">Регистрация</a>
+                <a href="{% url 'users:login' %}" class="btn btn-primary btn-lg">Вход</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

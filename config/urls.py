@@ -5,6 +5,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', include('users.urls')),  # Добавляем URLs пользователей
     path('dogs/', include('dogs.urls', namespace='dogs')),
 ]
 
