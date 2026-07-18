@@ -1,6 +1,8 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from django.urls import reverse_lazy
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.mail import send_mail
+from django.conf import settings
 from .models import Dog, Breed
 
 
@@ -48,18 +50,16 @@ def dog_detail(request, pk):
 
 # ============ CRUD для собак ============
 
+@login_required
 def dog_create(request):
     """Представление для создания новой собаки."""
     if request.method == 'POST':
-        # Получаем данные из формы
         name = request.POST.get('name')
         breed_id = request.POST.get('breed')
         gender = request.POST.get('gender')
         age = request.POST.get('age')
         weight = request.POST.get('weight')
-        owner_id = request.POST.get('owner')
 
-        # Создаём собаку
         breed = get_object_or_404(Breed, pk=breed_id) if breed_id else None
         dog = Dog.objects.create(
             name=name,
@@ -67,12 +67,25 @@ def dog_create(request):
             gender=gender,
             age=age if age else None,
             weight=weight if weight else None,
-            owner_id=owner_id if owner_id else None
+            owner=request.user  # ← ПРИВЯЗКА К ПОЛЬЗОВАТЕЛЮ
         )
+
+        # Отправка уведомления
+        send_mail(
+            subject='Новая собака добавлена!',
+            message=f'Здравствуйте, {request.user.username}!\n\n'
+                    f'Вы успешно добавили собаку "{dog.name}".\n'
+                    f'Порода: {dog.breed.name}\n'
+                    f'Пол: {dog.get_gender_display()}\n\n'
+                    f'С уважением,\nКоманда Dogs App',
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[request.user.email],
+            fail_silently=True,
+        )
+
         messages.success(request, f'Собака "{dog.name}" успешно создана!')
         return redirect('dogs:dog_detail', pk=dog.pk)
 
-    # GET запрос - показываем форму
     breeds = Breed.objects.all()
     context = {
         'breeds': breeds,
@@ -81,12 +94,12 @@ def dog_create(request):
     return render(request, 'dogs/dog_form.html', context)
 
 
+@login_required
 def dog_update(request, pk):
     """Представление для обновления информации о собаке."""
     dog = get_object_or_404(Dog, pk=pk)
 
     if request.method == 'POST':
-        # Обновляем данные
         dog.name = request.POST.get('name', dog.name)
         breed_id = request.POST.get('breed')
         if breed_id:
@@ -94,13 +107,11 @@ def dog_update(request, pk):
         dog.gender = request.POST.get('gender', dog.gender)
         dog.age = request.POST.get('age') or None
         dog.weight = request.POST.get('weight') or None
-        dog.owner_id = request.POST.get('owner') or None
         dog.save()
 
         messages.success(request, f'Собака "{dog.name}" успешно обновлена!')
         return redirect('dogs:dog_detail', pk=dog.pk)
 
-    # GET запрос - показываем форму с данными
     breeds = Breed.objects.all()
     context = {
         'dog': dog,
@@ -110,6 +121,7 @@ def dog_update(request, pk):
     return render(request, 'dogs/dog_form.html', context)
 
 
+@login_required
 def dog_delete(request, pk):
     """Представление для удаления собаки."""
     dog = get_object_or_404(Dog, pk=pk)

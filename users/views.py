@@ -1,8 +1,11 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import login, authenticate, logout
+from django.contrib.auth import login, authenticate, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.core.mail import send_mail
+from django.conf import settings
 from .models import CustomUser
+from .forms import CustomUserCreationForm, CustomUserChangeForm, CustomPasswordChangeForm
 
 
 def home(request):
@@ -13,37 +16,28 @@ def home(request):
 def register(request):
     """Регистрация нового пользователя."""
     if request.method == 'POST':
-        username = request.POST.get('username')
-        email = request.POST.get('email')
-        password1 = request.POST.get('password1')
-        password2 = request.POST.get('password2')
+        form = CustomUserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
 
-        # Проверка паролей
-        if password1 != password2:
-            messages.error(request, 'Пароли не совпадают!')
-            return render(request, 'users/register.html')
+            # Отправка письма о регистрации
+            send_mail(
+                subject='Добро пожаловать в Dogs App!',
+                message=f'Здравствуйте, {user.username}!\n\n'
+                        f'Вы успешно зарегистрировались в Dogs App.\n'
+                        f'Теперь вы можете заходить в свой аккаунт и добавлять питомцев.\n\n'
+                        f'С уважением,\nКоманда Dogs App',
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[user.email],
+                fail_silently=True,
+            )
 
-        # Проверка существования пользователя
-        if CustomUser.objects.filter(username=username).exists():
-            messages.error(request, 'Пользователь с таким именем уже существует!')
-            return render(request, 'users/register.html')
+            messages.success(request, f'Аккаунт "{user.username}" успешно создан!')
+            return redirect('users:login')
+    else:
+        form = CustomUserCreationForm()
 
-        if CustomUser.objects.filter(email=email).exists():
-            messages.error(request, 'Пользователь с таким email уже существует!')
-            return render(request, 'users/register.html')
-
-        # Создаём пользователя
-        user = CustomUser.objects.create_user(
-            username=username,
-            email=email,
-            password=password1
-        )
-        user.save()
-
-        messages.success(request, f'Аккаунт "{username}" успешно создан!')
-        return redirect('users:login')
-
-    return render(request, 'users/register.html')
+    return render(request, 'users/register.html', {'form': form})
 
 
 def user_login(request):
@@ -81,3 +75,42 @@ def profile(request):
         'title': 'Мой профиль'
     }
     return render(request, 'users/profile.html', context)
+
+
+@login_required
+def profile_edit(request):
+    """Редактирование профиля пользователя."""
+    if request.method == 'POST':
+        form = CustomUserChangeForm(request.POST, instance=request.user)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Профиль успешно обновлён!')
+            return redirect('users:profile')
+    else:
+        form = CustomUserChangeForm(instance=request.user)
+
+    context = {
+        'form': form,
+        'title': 'Редактировать профиль'
+    }
+    return render(request, 'users/profile_edit.html', context)
+
+
+@login_required
+def password_change(request):
+    """Смена пароля."""
+    if request.method == 'POST':
+        form = CustomPasswordChangeForm(request.user, request.POST)
+        if form.is_valid():
+            user = form.save()
+            update_session_auth_hash(request, user)
+            messages.success(request, 'Пароль успешно изменён!')
+            return redirect('users:profile')
+    else:
+        form = CustomPasswordChangeForm(request.user)
+
+    context = {
+        'form': form,
+        'title': 'Смена пароля'
+    }
+    return render(request, 'users/password_change.html', context)
