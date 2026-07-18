@@ -22,4 +22,44 @@
     {% endif %}
     <a href="{% url 'dogs:dog_list' %}" class="btn">Назад</a>
 </div>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3 class="mb-0">{{ dog.name }}</h3>
+                <span class="badge bg-primary">{{ dog.breed.name }}</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>🐶 Порода:</strong> {{ dog.breed.name }}</p>
+                        <p><strong>⚤ Пол:</strong> {{ dog.get_gender_display }}</p>
+                        {% if dog.age %}
+                            <p><strong>📅 Возраст:</strong> {{ dog.age }} мес.</p>
+                        {% endif %}
+                        {% if dog.weight %}
+                            <p><strong>⚖️ Вес:</strong> {{ dog.weight }} кг</p>
+                        {% endif %}
+                        {% if dog.owner %}
+                            <p><strong>👤 Владелец:</strong> {{ dog.owner.username }}</p>
+                        {% endif %}
+                        <p><strong>📅 Создан:</strong> {{ dog.created_at|date:"d.m.Y H:i" }}</p>
+                    </div>
+                    {% if dog.photo %}
+                    <div class="col-md-6">
+                        <img src="{{ dog.photo.url }}" alt="{{ dog.name }}" class="img-fluid rounded">
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a href="{% url 'dogs:dog_update' dog.pk %}" class="btn btn-warning">✏️ Редактировать</a>
+                <a href="{% url 'dogs:dog_delete' dog.pk %}" class="btn btn-danger">🗑️ Удалить</a>
+                <a href="{% url 'dogs:dog_list' %}" class="btn btn-secondary ms-auto">Назад</a>
+            </div>
+        </div>
+    </div>
+</div>
+
 {% endblock %}
