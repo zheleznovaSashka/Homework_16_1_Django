@@ -1,0 +1,58 @@
+[
+    {
+        "model": "dogs.dog",
+        "pk": 1,
+        "fields": {
+            "name": "Бобик",
+            "breed": 1,
+            "gender": "M",
+            "age": 24,
+            "weight": 30.00,
+            "owner": null,
+            "created_at": "2026-07-18T10:00:00Z",
+            "updated_at": "2026-07-18T10:00:00Z"
+        }
+    },
+    {
+        "model": "dogs.dog",
+        "pk": 2,
+        "fields": {
+            "name": "Рекс",
+            "breed": 2,
+            "gender": "M",
+            "age": 36,
+            "weight": 35.00,
+            "owner": null,
+            "created_at": "2026-07-18T10:00:00Z",
+            "updated_at": "2026-07-18T10:00:00Z"
+        }
+    },
+    {
+        "model": "dogs.dog",
+        "pk": 3,
+        "fields": {
+            "name": "Джесси",
+            "breed": 3,
+            "gender": "F",
+            "age": 18,
+            "weight": 22.00,
+            "owner": null,
+            "created_at": "2026-07-18T10:00:00Z",
+            "updated_at": "2026-07-18T10:00:00Z"
+        }
+    },
+    {
+        "model": "dogs.dog",
+        "pk": 4,
+        "fields": {
+            "name": "Люси",
+            "breed": 1,
+            "gender": "F",
+            "age": 12,
+            "weight": 25.00,
+            "owner": null,
+            "created_at": "2026-07-18T10:00:00Z",
+            "updated_at": "2026-07-18T10:00:00Z"
+        }
+    }
+]
