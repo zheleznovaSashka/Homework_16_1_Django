@@ -7,15 +7,17 @@
             "last_login": null,
             "is_superuser": true,
             "username": "admin",
-            "first_name": "Admin",
-            "last_name": "User",
-            "email": "admin@dogsapp.com",
+            "first_name": "",
+            "last_name": "",
+            "email": "sashka@yandex.ru",
             "is_staff": true,
             "is_active": true,
             "date_joined": "2026-07-18T10:00:00Z",
-            "phone": "+7 999 123 45 67",
-            "birth_date": "1990-01-01",
-            "address": "г. Москва, ул. Центральная, д. 1"
+            "phone": "",
+            "birth_date": null,
+            "address": "",
+            "groups": [],
+            "user_permissions": []
         }
     },
     {
@@ -25,16 +27,18 @@
             "password": "pbkdf2_sha256$600000$abcdefghijklmnopqrstuvwxyz123456",
             "last_login": null,
             "is_superuser": false,
-            "username": "user1",
-            "first_name": "Иван",
-            "last_name": "Петров",
-            "email": "user1@example.com",
+            "username": "tim",
+            "first_name": "",
+            "last_name": "",
+            "email": "tim@yandex.ru",
             "is_staff": false,
             "is_active": true,
             "date_joined": "2026-07-18T10:00:00Z",
-            "phone": "+7 999 123 45 68",
-            "birth_date": "1995-05-15",
-            "address": "г. Санкт-Петербург, ул. Невская, д. 5"
+            "phone": "",
+            "birth_date": null,
+            "address": "",
+            "groups": [],
+            "user_permissions": []
         }
     },
     {
@@ -44,16 +48,18 @@
             "password": "pbkdf2_sha256$600000$abcdefghijklmnopqrstuvwxyz123456",
             "last_login": null,
             "is_superuser": false,
-            "username": "user2",
-            "first_name": "Мария",
-            "last_name": "Иванова",
-            "email": "user2@example.com",
+            "username": "sashka",
+            "first_name": "",
+            "last_name": "",
+            "email": "sashkanewmed@yandex.ru",
             "is_staff": false,
             "is_active": true,
             "date_joined": "2026-07-18T10:00:00Z",
-            "phone": "+7 999 123 45 69",
-            "birth_date": "1992-10-20",
-            "address": "г. Екатеринбург, ул. Ленина, д. 10"
+            "phone": "",
+            "birth_date": null,
+            "address": "",
+            "groups": [],
+            "user_permissions": []
         }
     }
 ]
