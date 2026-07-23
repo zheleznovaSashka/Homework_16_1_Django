@@ -1,65 +1,65 @@
 [
-    {
-        "model": "users.customuser",
-        "pk": 1,
-        "fields": {
-            "password": "pbkdf2_sha256$600000$abcdefghijklmnopqrstuvwxyz123456",
-            "last_login": null,
-            "is_superuser": true,
-            "username": "admin",
-            "first_name": "",
-            "last_name": "",
-            "email": "sashka@yandex.ru",
-            "is_staff": true,
-            "is_active": true,
-            "date_joined": "2026-07-18T10:00:00Z",
-            "phone": "",
-            "birth_date": null,
-            "address": "",
-            "groups": [],
-            "user_permissions": []
-        }
-    },
-    {
-        "model": "users.customuser",
-        "pk": 2,
-        "fields": {
-            "password": "pbkdf2_sha256$600000$abcdefghijklmnopqrstuvwxyz123456",
-            "last_login": null,
-            "is_superuser": false,
-            "username": "tim",
-            "first_name": "",
-            "last_name": "",
-            "email": "tim@yandex.ru",
-            "is_staff": false,
-            "is_active": true,
-            "date_joined": "2026-07-18T10:00:00Z",
-            "phone": "",
-            "birth_date": null,
-            "address": "",
-            "groups": [],
-            "user_permissions": []
-        }
-    },
-    {
-        "model": "users.customuser",
-        "pk": 3,
-        "fields": {
-            "password": "pbkdf2_sha256$600000$abcdefghijklmnopqrstuvwxyz123456",
-            "last_login": null,
-            "is_superuser": false,
-            "username": "sashka",
-            "first_name": "",
-            "last_name": "",
-            "email": "sashkanewmed@yandex.ru",
-            "is_staff": false,
-            "is_active": true,
-            "date_joined": "2026-07-18T10:00:00Z",
-            "phone": "",
-            "birth_date": null,
-            "address": "",
-            "groups": [],
-            "user_permissions": []
-        }
+{
+    "model": "users.customuser",
+    "pk": 4,
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$ZArVOUUxMj0DUX5juUgXCL$KdpZrOFxh8/WZAUA7C9z8uj2uBoASkyPnn3v4kpVyoQ=",
+        "last_login": null,
+        "is_superuser": true,
+        "username": "admin",
+        "first_name": "",
+        "last_name": "",
+        "email": "sashka@yandex.ru",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2026-07-23T17:39:26.821Z",
+        "phone": null,
+        "birth_date": null,
+        "address": null,
+        "groups": [],
+        "user_permissions": []
     }
+},
+{
+    "model": "users.customuser",
+    "pk": 5,
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$iHur3j8X7NnFMhK5KefVM3$m3DXBxIheiNguJDFMrdQqZEyPoWZRIGIQaalkb78MBU=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "tim",
+        "first_name": "",
+        "last_name": "",
+        "email": "tim@yandex.ru",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-07-23T17:39:27.707Z",
+        "phone": null,
+        "birth_date": null,
+        "address": null,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.customuser",
+    "pk": 6,
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$4pXoi77Qzj7BJkPAgKwlsu$0G8VgtIvUYoyGSc/qxHNv4pNJ1QGd2yuIGpkskztBXk=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "sashka",
+        "first_name": "",
+        "last_name": "",
+        "email": "sashkanewmed@yandex.ru",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-07-23T17:39:28.544Z",
+        "phone": null,
+        "birth_date": null,
+        "address": null,
+        "groups": [],
+        "user_permissions": []
+    }
+}
 ]
